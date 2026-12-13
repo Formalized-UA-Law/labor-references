@@ -4364,6 +4364,205 @@
       "values": [
         2
       ]
+    },
+    {
+      "line": 1771,
+      "name": "unpaidLeaveSimplified",
+      "words": [
+        "15"
+      ],
+      "values": [
+        15
+      ]
+    },
+    {
+      "line": 2783,
+      "name": "unpaidLeaveGeneral",
+      "words": [
+        "30"
+      ],
+      "values": [
+        30
+      ]
+    },
+    {
+      "line": 5136,
+      "name": "refusalBarInCourtArticle",
+      "words": [
+        "жінок які мають дітей віком до трьох років або дитину з інвалідністю",
+        "батьків"
+      ],
+      "values": [
+        232
+      ]
+    },
+    {
+      "line": 4470,
+      "name": "refusalBarInGuarantee",
+      "words": [
+        "одиноким матерям за наявністю дитини віком до чотирнадцяти років або дитини з інвалідністю"
+      ],
+      "values": [
+        184
+      ]
+    },
+    {
+      "line": 872,
+      "name": "refusalReasonRefersTo",
+      "words": [
+        "першій"
+      ],
+      "values": [
+        1
+      ]
+    },
+    {
+      "line": 869,
+      "name": "unfoundedRefusalStands",
+      "words": [
+        "забороняється необґрунтована відмова"
+      ],
+      "values": [
+        2
+      ]
+    },
+    {
+      "line": 2792,
+      "name": "leaveNotCounted",
+      "words": [
+        "другій",
+        "четвертій"
+      ],
+      "values": [
+        2,
+        4
+      ]
+    },
+    {
+      "line": 4119,
+      "name": "definedForChapter",
+      "words": [
+        "для цілей цієї глави"
+      ],
+      "values": [
+        4119
+      ]
+    },
+    {
+      "line": 1399,
+      "name": "householdInDismissal",
+      "words": [
+        "члена домогосподарства"
+      ],
+      "values": [
+        1399
+      ]
+    },
+    {
+      "line": 2260,
+      "name": "householdInOvertime",
+      "words": [
+        "члена домогосподарства"
+      ],
+      "values": [
+        2260
+      ]
+    },
+    {
+      "line": 2418,
+      "name": "householdInDayOff",
+      "words": [
+        "члена домогосподарства"
+      ],
+      "values": [
+        2418
+      ]
+    },
+    {
+      "line": 998,
+      "name": "noProbationFor",
+      "words": [
+        "вагітних жінок одиноких матерів які мають дитину віком до чотирнадцяти років або дитину з інвалідністю"
+      ],
+      "values": [
+        26
+      ]
+    },
+    {
+      "line": 4476,
+      "name": "noDismissalOf",
+      "words": [
+        "вагітних жінок і жінок які мають дітей віком до трьох років"
+      ],
+      "values": [
+        184
+      ]
+    },
+    {
+      "line": 2828,
+      "name": "normsNotice",
+      "words": [
+        "один"
+      ],
+      "values": [
+        1
+      ]
+    },
+    {
+      "line": 3064,
+      "name": "payNotice",
+      "words": [
+        "два"
+      ],
+      "values": [
+        2
+      ]
+    },
+    {
+      "line": 5040,
+      "name": "commissionHandsOver",
+      "words": [
+        "копії рішення комісії",
+        "триденний"
+      ],
+      "values": [
+        3
+      ]
+    },
+    {
+      "line": 5049,
+      "name": "appealRunsFrom",
+      "words": [
+        "десятиденний",
+        "виписки з протоколу засідання комісії чи його копії"
+      ],
+      "values": [
+        10
+      ]
+    },
+    {
+      "line": 4983,
+      "name": "commissionComesFirst",
+      "words": [
+        "обов'язковим первинним органом",
+        "222",
+        "232"
+      ],
+      "values": [
+        222,
+        232
+      ]
+    },
+    {
+      "line": 5154,
+      "name": "courtDirectly",
+      "words": [
+        "безпосередньо до суду",
+        "тримісячний"
+      ],
+      "values": [
+        3
+      ]
     }
   ],
   "guards": [
@@ -4393,7 +4592,7 @@
   "counts": {
     "reference": 264,
     "selfReference": 0,
-    "pin": 9
+    "pin": 28
   },
   "tallies": {
     "byKind": {

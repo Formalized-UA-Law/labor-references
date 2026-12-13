@@ -306,6 +306,44 @@ def overtimeWithPermission : List Nat := [64]
 def noOvertimeStudents : List Nat := [4, 220]
 /-- Line 4893: середньої професійної. -/
 def noOvertimeStudentsSpecial : List Nat := [2]
+/-- Line 1771: 15. -/
+def unpaidLeaveSimplified : List Nat := [15]
+/-- Line 2783: 30. -/
+def unpaidLeaveGeneral : List Nat := [30]
+/-- Line 5136: жінок які мають дітей віком до трьох років або дитину з інвалідністю / батьків. -/
+def refusalBarInCourtArticle : List Nat := [232]
+/-- Line 4470: одиноким матерям за наявністю дитини віком до чотирнадцяти років або дитини з інвалідністю. -/
+def refusalBarInGuarantee : List Nat := [184]
+/-- Line 872: першій. -/
+def refusalReasonRefersTo : List Nat := [1]
+/-- Line 869: забороняється необґрунтована відмова. -/
+def unfoundedRefusalStands : List Nat := [2]
+/-- Line 2792: другій / четвертій. -/
+def leaveNotCounted : List Nat := [2, 4]
+/-- Line 4119: для цілей цієї глави. -/
+def definedForChapter : List Nat := [4119]
+/-- Line 1399: члена домогосподарства. -/
+def householdInDismissal : List Nat := [1399]
+/-- Line 2260: члена домогосподарства. -/
+def householdInOvertime : List Nat := [2260]
+/-- Line 2418: члена домогосподарства. -/
+def householdInDayOff : List Nat := [2418]
+/-- Line 998: вагітних жінок одиноких матерів які мають дитину віком до чотирнадцяти років або дитину з інвалідністю. -/
+def noProbationFor : List Nat := [26]
+/-- Line 4476: вагітних жінок і жінок які мають дітей віком до трьох років. -/
+def noDismissalOf : List Nat := [184]
+/-- Line 2828: один. -/
+def normsNotice : List Nat := [1]
+/-- Line 3064: два. -/
+def payNotice : List Nat := [2]
+/-- Line 5040: копії рішення комісії / триденний. -/
+def commissionHandsOver : List Nat := [3]
+/-- Line 5049: десятиденний / виписки з протоколу засідання комісії чи його копії. -/
+def appealRunsFrom : List Nat := [10]
+/-- Line 4983: обов'язковим первинним органом / 222 / 232. -/
+def commissionComesFirst : List Nat := [222, 232]
+/-- Line 5154: безпосередньо до суду / тримісячний. -/
+def courtDirectly : List Nat := [3]
 
 theorem reference_count : references.length = 264 := rfl
 theorem self_reference_count : selfReferences.length = 0 := rfl
@@ -352,6 +390,32 @@ theorem overtime_rule_stands_twice : overtimeAfterInforming = [62] ∧ overtimeW
 /-- Article 63 bars overtime for students of four kinds of schools and points to article 220,
 which names two. -/
 theorem article_220_names_fewer_schools : noOvertimeStudentsSpecial.head? = some 2 ∧ noOvertimeStudents.head? = some 4 := by
+  decide
+
+/-- The simplified regime allows «more than 15 days» of unpaid leave as an exception; the
+general limit of article 84 is 30. -/
+theorem the_exception_starts_below_the_general_limit :
+    (unpaidLeaveSimplified.zip unpaidLeaveGeneral).all (fun p => decide (p.1 < p.2)) = true := by
+  decide
+
+/-- Article 22 part three points to part one; the ban on an unfounded refusal stands in the
+second paragraph. -/
+theorem refusal_reason_points_to_another_part : refusalReasonRefersTo ≠ unfoundedRefusalStands := by
+  decide
+
+/-- «Член домогосподарства» is defined for one chapter and used three times before it. -/
+theorem household_is_used_before_its_chapter :
+    (householdInDismissal ++ householdInOvertime ++ householdInDayOff).all (fun l => definedForChapter.all (fun c => decide (l < c))) = true := by
+  decide
+
+/-- One month of notice for new labour norms, two for worse pay conditions. -/
+theorem two_notices : normsNotice = [1] ∧ payNotice = [2] := by
+  decide
+
+/-- The wordings of the remaining second-pass findings stand as pinned. -/
+theorem second_pass_wordings :
+    refusalBarInCourtArticle = [232] ∧ refusalBarInGuarantee = [184] ∧ leaveNotCounted = [2, 4] ∧ noProbationFor = [26] ∧
+      noDismissalOf = [184] ∧ commissionHandsOver = [3] ∧ appealRunsFrom = [10] ∧ commissionComesFirst = [222, 232] ∧ courtDirectly = [3] := by
   decide
 
 end LaborReferences.Generated
