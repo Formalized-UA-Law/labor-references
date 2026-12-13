@@ -298,6 +298,10 @@ def pointThirteenFirst : List Nat := [13]
 def pointThirteenSecond : List Nat := [13]
 /-- Line 1369: 5 / 13 / 13. -/
 def pointsCarvedOut : List Nat := [5, 13, 13]
+/-- Line 2263: інформування. -/
+def overtimeAfterInforming : List Nat := [62]
+/-- Line 2299: дозволу. -/
+def overtimeWithPermission : List Nat := [64]
 
 theorem reference_count : references.length = 264 := rfl
 theorem self_reference_count : selfReferences.length = 0 := rfl
@@ -335,6 +339,10 @@ theorem self_references_missing :
 
 /-- Part one of article 40 has two points numbered 13, and part three carves out «point 13». -/
 theorem two_points_thirteen : pointThirteenFirst = pointThirteenSecond ∧ pointsCarvedOut = [5, 13, 13] := by
+  decide
+
+/-- The same sentence opens in two articles, 62 and 64, with two conditions. -/
+theorem overtime_rule_stands_twice : overtimeAfterInforming = [62] ∧ overtimeWithPermission = [64] := by
   decide
 
 end LaborReferences.Generated

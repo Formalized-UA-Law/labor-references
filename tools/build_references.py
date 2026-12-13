@@ -56,6 +56,8 @@ PINS = [
      r"крім звільнення за пунктами (\d+) і (\d+) частини першої цієї статті а також у період перебування працівника у відпустці "
      r"крім звільнення за пунктом (\d+) частини першої цієї статті",
      ("5", "13", "13"), (5, 13, 13)),
+    (2263, "overtimeAfterInforming", r"^надурочні роботи можуть провадитися лише після (інформування) виборного органу первинної профспілкової організації", ("інформування",), (62,)),
+    (2299, "overtimeWithPermission", r"^надурочні роботи можуть провадитися лише з (дозволу) виборного органу первинної профспілкової організації профспілкового представника підприємства установи організації$", ("дозволу",), (64,)),
 ]
 # (name, wording on the softened line, the lines that must have it and no other)
 GUARDS = [
@@ -66,9 +68,10 @@ GUARDS = [
      r"|у разі якщо дитина потребує домашнього догляду|відпустки для догляду за дитиною передбачені частинами"
      r"|за бажанням матері батька дитини або осіб зазначених у частині)",
      [4356, 4359, 4362, 4365, 4368, 4371, 4374, 4377, 4380]),
+    ("overtimeOnlyAfter", r"^надурочні роботи можуть провадитися лише", [2263, 2299]),
 ]
 
-EXPECTED_COUNTS = {'reference': 264, 'selfReference': 0, 'pin': 5}
+EXPECTED_COUNTS = {'reference': 264, 'selfReference': 0, 'pin': 7}
 EXPECTED_TALLIES = {'byKind': {'article': 104, 'bareArticle': 33, 'other': 23, 'part': 84, 'point': 20},
  'notInForce': [[527, 370000], [5268, 490300]],
  'anchorMissing': [],
@@ -83,6 +86,10 @@ EXPECTED_TALLIES = {'byKind': {'article': 104, 'bareArticle': 33, 'other': 23, '
 EXTRA_LEAN = [
     "/-- Part one of article 40 has two points numbered 13, and part three carves out «point 13». -/",
     "theorem two_points_thirteen : pointThirteenFirst = pointThirteenSecond ∧ pointsCarvedOut = [5, 13, 13] := by",
+    "  decide",
+    "",
+    "/-- The same sentence opens in two articles, 62 and 64, with two conditions. -/",
+    "theorem overtime_rule_stands_twice : overtimeAfterInforming = [62] ∧ overtimeWithPermission = [64] := by",
     "  decide",
     "",
 ]
@@ -435,6 +442,20 @@ def check_guards(lines: list[str]) -> list[dict]:
     return found
 
 
+def check_blocks(lines: list[str]) -> list[dict]:
+    """The body lines between two lines of the text, notes and anchors aside, are exactly the pinned ones."""
+    found: list[dict] = []
+    for name, first, last, expected in globals().get("BLOCKS", []):
+        hits = [
+            n for n in range(first, last + 1)
+            if lines[n - 1].strip() and not lines[n - 1].lstrip().startswith(">") and not ANCHOR_RE.match(lines[n - 1])
+        ]
+        if hits != list(expected):
+            raise ParseError(f"block {name}: lines {hits}")
+        found.append({"name": name, "lines": hits})
+    return found
+
+
 def tallies(data: dict) -> dict:
     return reference_tallies(data["references"], data["selfReferences"], data["duplicatePoints"])
 
@@ -605,6 +626,7 @@ def build(corpus: Path, skeleton: Path) -> dict:
         "duplicatePoints": parsed["duplicatePoints"],
         "pins": number_pins(lines),
         "guards": check_guards(lines),
+        "blocks": check_blocks(lines),
     }
     data["counts"] = {
         "reference": len(data["references"]),

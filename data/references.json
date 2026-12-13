@@ -4322,6 +4322,26 @@
         13,
         13
       ]
+    },
+    {
+      "line": 2263,
+      "name": "overtimeAfterInforming",
+      "words": [
+        "інформування"
+      ],
+      "values": [
+        62
+      ]
+    },
+    {
+      "line": 2299,
+      "name": "overtimeWithPermission",
+      "words": [
+        "дозволу"
+      ],
+      "values": [
+        64
+      ]
     }
   ],
   "guards": [
@@ -4338,12 +4358,20 @@
         4377,
         4380
       ]
+    },
+    {
+      "name": "overtimeOnlyAfter",
+      "lines": [
+        2263,
+        2299
+      ]
     }
   ],
+  "blocks": [],
   "counts": {
     "reference": 264,
     "selfReference": 0,
-    "pin": 5
+    "pin": 7
   },
   "tallies": {
     "byKind": {
