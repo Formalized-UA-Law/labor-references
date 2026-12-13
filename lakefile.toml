@@ -1,0 +1,6 @@
+name = "laborReferences"
+version = "0.1.0"
+defaultTargets = ["LaborReferences"]
+
+[[lean_lib]]
+name = "LaborReferences"
