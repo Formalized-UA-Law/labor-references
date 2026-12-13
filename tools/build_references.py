@@ -58,6 +58,8 @@ PINS = [
      ("5", "13", "13"), (5, 13, 13)),
     (2263, "overtimeAfterInforming", r"^надурочні роботи можуть провадитися лише після (інформування) виборного органу первинної профспілкової організації", ("інформування",), (62,)),
     (2299, "overtimeWithPermission", r"^надурочні роботи можуть провадитися лише з (дозволу) виборного органу первинної профспілкової організації профспілкового представника підприємства установи організації$", ("дозволу",), (64,)),
+    (2281, "noOvertimeStudents", r"^3 працівників які навчаються в закладах (загальної середньої професійної фахової передвищої вищої) освіти у дні занять стаття (220)$", ("загальної середньої професійної фахової передвищої вищої", "220"), (4, 220)),
+    (4893, "noOvertimeStudentsSpecial", r"^працівників які навчаються без відриву від виробництва у закладах (середньої професійної) освіти забороняється залучати в дні занять до надурочних робіт$", ("середньої професійної",), (2,)),
 ]
 # (name, wording on the softened line, the lines that must have it and no other)
 GUARDS = [
@@ -71,7 +73,7 @@ GUARDS = [
     ("overtimeOnlyAfter", r"^надурочні роботи можуть провадитися лише", [2263, 2299]),
 ]
 
-EXPECTED_COUNTS = {'reference': 264, 'selfReference': 0, 'pin': 7}
+EXPECTED_COUNTS = {'reference': 264, 'selfReference': 0, 'pin': 9}
 EXPECTED_TALLIES = {'byKind': {'article': 104, 'bareArticle': 33, 'other': 23, 'part': 84, 'point': 20},
  'notInForce': [[527, 370000], [5268, 490300]],
  'anchorMissing': [],
@@ -90,6 +92,11 @@ EXTRA_LEAN = [
     "",
     "/-- The same sentence opens in two articles, 62 and 64, with two conditions. -/",
     "theorem overtime_rule_stands_twice : overtimeAfterInforming = [62] ∧ overtimeWithPermission = [64] := by",
+    "  decide",
+    "",
+    "/-- Article 63 bars overtime for students of four kinds of schools and points to article 220,",
+    "which names two. -/",
+    "theorem article_220_names_fewer_schools : noOvertimeStudentsSpecial.head? = some 2 ∧ noOvertimeStudents.head? = some 4 := by",
     "  decide",
     "",
 ]

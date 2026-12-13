@@ -4342,6 +4342,28 @@
       "values": [
         64
       ]
+    },
+    {
+      "line": 2281,
+      "name": "noOvertimeStudents",
+      "words": [
+        "загальної середньої професійної фахової передвищої вищої",
+        "220"
+      ],
+      "values": [
+        4,
+        220
+      ]
+    },
+    {
+      "line": 4893,
+      "name": "noOvertimeStudentsSpecial",
+      "words": [
+        "середньої професійної"
+      ],
+      "values": [
+        2
+      ]
     }
   ],
   "guards": [
@@ -4371,7 +4393,7 @@
   "counts": {
     "reference": 264,
     "selfReference": 0,
-    "pin": 7
+    "pin": 9
   },
   "tallies": {
     "byKind": {

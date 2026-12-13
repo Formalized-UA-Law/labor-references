@@ -302,6 +302,10 @@ def pointsCarvedOut : List Nat := [5, 13, 13]
 def overtimeAfterInforming : List Nat := [62]
 /-- Line 2299: дозволу. -/
 def overtimeWithPermission : List Nat := [64]
+/-- Line 2281: загальної середньої професійної фахової передвищої вищої / 220. -/
+def noOvertimeStudents : List Nat := [4, 220]
+/-- Line 4893: середньої професійної. -/
+def noOvertimeStudentsSpecial : List Nat := [2]
 
 theorem reference_count : references.length = 264 := rfl
 theorem self_reference_count : selfReferences.length = 0 := rfl
@@ -343,6 +347,11 @@ theorem two_points_thirteen : pointThirteenFirst = pointThirteenSecond ∧ point
 
 /-- The same sentence opens in two articles, 62 and 64, with two conditions. -/
 theorem overtime_rule_stands_twice : overtimeAfterInforming = [62] ∧ overtimeWithPermission = [64] := by
+  decide
+
+/-- Article 63 bars overtime for students of four kinds of schools and points to article 220,
+which names two. -/
+theorem article_220_names_fewer_schools : noOvertimeStudentsSpecial.head? = some 2 ∧ noOvertimeStudents.head? = some 4 := by
   decide
 
 end LaborReferences.Generated
